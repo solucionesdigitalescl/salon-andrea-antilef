@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salón Andrea Antilef | Puerto Montt</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--c1:#8E44AD;--c2:#5B2C6F;--dark:#1A0828;--light:#F9F4FF}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;background:var(--light);color:var(--dark);overflow-x:hidden}
+
+.demo-badge{position:fixed;top:16px;right:16px;z-index:9999;background:rgba(0,0,0,0.8);color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;font-family:Arial,sans-serif;font-weight:700}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 48px;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.06)}
+.nav-logo{font-size:20px;font-weight:700;color:var(--dark)}
+.nav-logo span{color:var(--c1)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:14px;font-family:Arial,sans-serif;transition:color .2s}
+.nav-links a:hover{color:var(--c1)}
+.nav-cta{background:var(--c1);color:#fff;padding:10px 22px;border-radius:4px;font-size:14px;font-family:Arial,sans-serif;text-decoration:none;font-weight:700;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--dark) 0%,var(--c2) 100%);position:relative;overflow:hidden;text-align:center;padding:120px 24px 80px}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero-tag{display:inline-block;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.2);padding:6px 20px;border-radius:30px;font-size:13px;font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,6vw,70px);color:#fff;line-height:1.08;margin-bottom:16px}
+.hero h1 span{color:var(--c1)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.72);font-family:Arial,sans-serif;margin-bottom:44px;line-height:1.65}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--c1);color:#fff;padding:15px 34px;border-radius:4px;text-decoration:none;font-weight:700;font-family:Arial,sans-serif;font-size:15px;transition:all .2s}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px)}
+.btn-outline{border:2px solid rgba(255,255,255,0.4);color:#fff;padding:15px 34px;border-radius:4px;text-decoration:none;font-weight:700;font-family:Arial,sans-serif;font-size:15px;transition:all .2s}
+.btn-outline:hover{border-color:#fff}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:60px;border-top:1px solid rgba(255,255,255,0.1);padding-top:40px;flex-wrap:wrap}
+.stat-num{font-size:32px;font-weight:700;color:var(--c1);display:block}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.55);font-family:Arial,sans-serif;margin-top:4px}
+
+section{padding:96px 24px}
+.container{max-width:1080px;margin:0 auto}
+.section-tag{font-family:Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--c1);margin-bottom:14px;display:block}
+.section-title{font-size:clamp(30px,4vw,46px);color:var(--dark);line-height:1.15;margin-bottom:18px}
+.section-sub{font-size:16px;color:#666;font-family:Arial,sans-serif;line-height:1.7;max-width:540px}
+
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-visual{background:linear-gradient(135deg,var(--light),var(--c1));border-radius:8px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.about-visual::after{content:'📸 Tu foto aquí';position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.5);color:#fff;padding:6px 14px;border-radius:4px;font-size:12px;font-family:Arial,sans-serif;white-space:nowrap}
+.features{display:flex;flex-direction:column;gap:22px;margin-top:32px}
+.feature{display:flex;gap:14px;align-items:flex-start}
+.feature-icon{width:42px;height:42px;background:var(--light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.feature h4{font-size:15px;color:var(--dark);margin-bottom:3px}
+.feature p{font-size:13px;color:#777;font-family:Arial,sans-serif;line-height:1.5}
+
+.services{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.service-card{background:#fff;border-radius:8px;padding:32px 24px;box-shadow:0 2px 16px rgba(0,0,0,0.06);transition:transform .3s,box-shadow .3s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(0,0,0,0.12)}
+.service-icon{font-size:38px;margin-bottom:16px;display:block}
+.service-card h3{font-size:17px;color:var(--dark);margin-bottom:8px}
+.service-card p{font-size:14px;color:#777;font-family:Arial,sans-serif;line-height:1.55}
+
+.why{background:var(--c2);color:#fff;text-align:center}
+.why .section-title{color:#fff}
+.why .section-sub{color:rgba(255,255,255,0.72);margin:0 auto 52px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-item{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:28px 20px;transition:background .3s}
+.why-item:hover{background:rgba(255,255,255,0.14)}
+.why-item .icon{font-size:36px;margin-bottom:14px;display:block}
+.why-item h3{font-size:15px;color:#fff;margin-bottom:6px}
+.why-item p{font-size:13px;color:rgba(255,255,255,0.62);font-family:Arial,sans-serif;line-height:1.5}
+
+.info{background:#fff}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.hours-table{width:100%;border-collapse:collapse;margin-top:28px}
+.hours-table tr{border-bottom:1px solid #f0f0f0}
+.hours-table td{padding:12px 0;font-family:Arial,sans-serif;font-size:14px}
+.hours-table td:first-child{color:var(--dark);font-weight:600}
+.hours-table td:last-child{color:var(--c1);font-weight:700;text-align:right}
+.contact-items{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.contact-item{display:flex;gap:12px;align-items:center;font-family:Arial,sans-serif;font-size:15px;color:#555}
+.contact-item a{color:var(--c1);text-decoration:none;font-weight:600}
+
+.cta-band{background:var(--c1);padding:72px 24px;text-align:center;color:#fff}
+.cta-band h2{font-size:clamp(26px,4vw,40px);margin-bottom:14px}
+.cta-band p{font-size:16px;opacity:.9;font-family:Arial,sans-serif;margin-bottom:36px}
+.btn-white{background:#fff;color:var(--c2);padding:15px 38px;border-radius:4px;text-decoration:none;font-weight:700;font-family:Arial,sans-serif;font-size:15px;transition:all .2s;display:inline-block}
+.btn-white:hover{opacity:.92;transform:translateY(-2px)}
+
+footer{background:var(--dark);color:#fff;padding:64px 24px 32px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-col h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--c1);font-family:Arial,sans-serif;margin-bottom:16px}
+.footer-col p,.footer-col a{font-size:14px;color:rgba(255,255,255,0.6);font-family:Arial,sans-serif;line-height:1.8;text-decoration:none}
+.footer-col a:hover{color:var(--c1)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.3);flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(36px)}
+
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .about-grid,.info-grid{grid-template-columns:1fr}
+  .services-grid,.why-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.services-grid,.why-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">🎨 SITIO DEMO</div>
+
+<nav>
+  <div class="nav-logo">Salón<span>Andrea Antilef</span></div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#info">Contacto</a></li>
+  </ul>
+  <a href="tel:+56939053618" class="nav-cta">Llamar ahora</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Puerto Montt · peluquería</div>
+    <h1>Tu mejor<br><span>versión</span><br>empieza aquí</h1>
+    <p class="hero-sub">Salón de belleza y academia de peluquería en Puerto Montt</p>
+    <div class="hero-btns">
+      <a href="#servicios" class="btn-primary">Ver nuestros servicios →</a>
+      <a href="#info" class="btn-outline">Dónde encontrarnos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">+5</span><span class="stat-label">Años en el mercado</span></div>
+      <div class="stat"><span class="stat-num">★★★★★</span><span class="stat-label">Valoración clientes</span></div>
+      <div class="stat"><span class="stat-num">7</span><span class="stat-label">Días disponibles</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">✂️</div>
+      <div>
+        <span class="section-tag">Nuestra historia</span>
+        <h2 class="section-title reveal">Todo lo que necesitas</h2>
+        <p class="section-sub reveal">Salón de belleza y academia de peluquería en Puerto Montt</p>
+        <div class="features reveal">
+          <div class="feature"><div class="feature-icon">⭐</div><div><h4>Calidad garantizada</h4><p>Excelencia en cada servicio.</p></div></div>
+          <div class="feature"><div class="feature-icon">🤝</div><div><h4>Atención personalizada</h4><p>Cada cliente recibe dedicación única.</p></div></div>
+          <div class="feature"><div class="feature-icon">📍</div><div><h4>En tu ciudad</h4><p>Ubicados en Puerto Montt.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="container">
+    <span class="section-tag">Lo que ofrecemos</span>
+    <h2 class="section-title reveal">Nuestros servicios</h2>
+    <p class="section-sub reveal">Todo lo que ofrecemos para servirte mejor.</p>
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="service-icon">⭐</span><h3>Corte de cabello</h3><p>Calidad y dedicación en cada detalle.</p></div>
+      <div class="service-card reveal"><span class="service-icon">✨</span><h3>Manicure</h3><p>Atención profesional y personalizada.</p></div>
+      <div class="service-card reveal"><span class="service-icon">🌟</span><h3>Maquillaje</h3><p>Los mejores resultados garantizados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="container">
+    <span class="section-tag" style="color:rgba(255,255,255,0.6)">Por qué elegirnos</span>
+    <h2 class="section-title reveal">¿Por qué elegirnos?</h2>
+    <p class="section-sub reveal">Calidad, confianza y dedicación.</p>
+    <div class="why-grid">
+      <div class="why-item reveal"><span class="icon">⭐</span><h3>Experiencia</h3><p>Años de trayectoria nos respaldan.</p></div>
+      <div class="why-item reveal"><span class="icon">🤝</span><h3>Confianza</h3><p>Clientes satisfechos que vuelven.</p></div>
+      <div class="why-item reveal"><span class="icon">📍</span><h3>Ubicación central</h3><p>Fácil de encontrar en Puerto Montt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="container">
+    <div class="info-grid">
+      <div>
+        <span class="section-tag">Horarios</span>
+        <h2 class="section-title reveal">Visítanos</h2>
+        <table class="hours-table reveal">
+          <tr><td>Lun-Sáb</td><td>9:00-20:00</td></tr>
+          <tr><td>Dom Cerrado</td><td></td></tr>
+          <tr><td></td><td></td></tr>
+        </table>
+      </div>
+      <div>
+        <span class="section-tag">Contacto</span>
+        <h2 class="section-title reveal">Encuéntranos</h2>
+        <div class="contact-items reveal">
+          <div class="contact-item">📍 Mall Costanera, Illapel 10 3B, Puerto Montt</div>
+          <div class="contact-item">📞 <a href="tel:+56939053618">+56 9 3905 3618</a></div>
+          <div class="contact-item">📧 <a href="mailto:andrea.antilef@gmail.com">andrea.antilef@gmail.com</a></div>
+          <div class="contact-item">📸 <a href="https://instagram.com/salon_andreaantilef" target="_blank">@salon_andreaantilef</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>¿Listo para contactarnos?</h2>
+  <p>Estamos aquí para ayudarte.</p>
+  <a href="tel:+56939053618" class="btn-white">Llamar: +56 9 3905 3618</a>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Salón Andrea Antilef</h4><p>Salón de belleza y academia de peluquería en Puerto Montt</p></div>
+      <div class="footer-col"><h4>Contacto</h4><p>📍 Mall Costanera, Illapel 10 3B, Puerto Montt<br>📞 <a href="tel:+56939053618">+56 9 3905 3618</a><br>📧 <a href="mailto:andrea.antilef@gmail.com">andrea.antilef@gmail.com</a></p></div>
+      <div class="footer-col"><h4>Horarios</h4><p>Lun-Sáb: 9:00-20:00<br>Dom Cerrado: <br>: </p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Salón Andrea Antilef</span><span>Puerto Montt</span></div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray(".reveal").forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,duration:.75,ease:"power2.out",
+    scrollTrigger:{trigger:el,start:"top 86%",toggleActions:"play none none none"}})
+});
+gsap.from(".hero-tag",{opacity:0,y:18,duration:.7,delay:.3});
+gsap.from(".hero h1",{opacity:0,y:28,duration:.85,delay:.5});
+gsap.from(".hero-sub",{opacity:0,y:18,duration:.7,delay:.7});
+gsap.from(".hero-btns",{opacity:0,y:16,duration:.7,delay:.9});
+gsap.from(".hero-stats .stat",{opacity:0,y:18,duration:.6,stagger:.12,delay:1.1});
+gsap.utils.toArray(".service-card").forEach((c,i)=>{
+  gsap.fromTo(c,{opacity:0,y:44},{opacity:1,y:0,duration:.65,ease:"power2.out",
+    scrollTrigger:{trigger:c,start:"top 88%"},delay:i*.1})
+});
+gsap.utils.toArray(".why-item").forEach((c,i)=>{
+  gsap.fromTo(c,{opacity:0,scale:.92},{opacity:1,scale:1,duration:.55,ease:"back.out(1.4)",
+    scrollTrigger:{trigger:c,start:"top 88%"},delay:i*.08})
+});
+</script>
+</body>
+</html>
